@@ -1,0 +1,142 @@
+:root{
+  --bg:#09090b; --panel:#111114; --panel2:#17171c; --line:#26262d;
+  --text:#f4f4f5; --muted:#a1a1aa; --accent:#dc2626; --accent2:#f87171;
+  --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh; display:flex; flex-direction:column;
+
+}
+a{color:var(--accent2)}
+.top{
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  padding:12px max(16px,env(safe-area-inset-left)); border-bottom:1px solid var(--line);
+  background:rgba(9,9,11,.72); backdrop-filter:blur(10px); position:sticky; top:0; z-index:5;
+}
+.brand{display:flex; align-items:center; gap:8px; font-weight:700; color:var(--text); text-decoration:none; font-size:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:#16a34a;box-shadow:0 0 12px #16a34a}
+nav{display:flex; gap:4px; flex:1; overflow-x:auto}
+nav a{color:var(--muted); text-decoration:none; padding:6px 12px; border-radius:999px; white-space:nowrap; font-size:15px}
+nav a:hover{color:var(--text)}
+nav a.on{background:var(--panel2); color:var(--text)}
+.auth{display:flex; gap:8px; align-items:center}
+main{flex:1; width:100%; max-width:980px; margin:0 auto; padding:24px 16px 48px}
+.foot{color:var(--muted); font-size:12px; text-align:center; padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+
+h1{font-size:clamp(30px,7vw,52px); line-height:1.1; margin:0 0 12px; letter-spacing:-.02em}
+h2{font-size:22px; margin:0 0 12px}
+h3{font-size:16px; margin:0}
+.lead{color:var(--muted); font-size:18px; max-width:560px}
+.hero{padding:32px 0 20px}
+.hero .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px}
+.grid{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-top:28px}
+
+.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px}
+.card + .card{margin-top:12px}
+.card p{margin:6px 0 0; color:var(--muted); font-size:15px}
+
+.btn{
+  appearance:none; border:1px solid var(--line); background:var(--panel2); color:var(--text);
+  padding:10px 16px; border-radius:10px; font:inherit; font-weight:600; cursor:pointer;
+  text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+}
+.btn:hover{border-color:#3a3a45}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{background:#b91c1c}
+.btn.small{padding:6px 10px; font-size:14px}
+.btn.danger{color:#fca5a5}
+.btn:disabled{opacity:.5; cursor:not-allowed}
+
+label{display:block; font-size:14px; color:var(--muted); margin:12px 0 6px}
+input,textarea{
+  width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line);
+  border-radius:10px; padding:11px 12px; font:inherit; font-size:16px; /* 16px : évite le zoom iOS */
+}
+textarea{min-height:110px; resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.row.end{justify-content:flex-end}
+.stack{display:flex; flex-direction:column; gap:10px}
+.form{max-width:420px; margin:24px auto}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 14px}
+.chip{
+  border:1px solid var(--line); background:var(--panel2); color:var(--muted);
+  padding:6px 12px; border-radius:999px; cursor:pointer; font:inherit; font-size:14px;
+}
+.chip.on{background:rgba(220,38,38,.18); border-color:var(--accent); color:var(--text)}
+
+.badge{display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:999px; border:1px solid}
+.badge.available{color:var(--ok); border-color:rgba(34,197,94,.4); background:rgba(34,197,94,.1)}
+.badge.taken{color:#fca5a5; border-color:rgba(239,68,68,.35); background:rgba(239,68,68,.08)}
+.badge.unknown{color:var(--warn); border-color:rgba(245,158,11,.4); background:rgba(245,158,11,.08)}
+.badge.invalid{color:var(--muted); border-color:var(--line); background:var(--panel2)}
+
+.res{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:6px; margin-top:12px}
+.res div{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px;
+  background:var(--bg); border:1px solid var(--line); border-radius:10px; font-size:14px}
+.res small{color:var(--muted)}
+.name{font-weight:700; font-size:19px; word-break:break-all}
+.head{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+.muted{color:var(--muted); font-size:14px}
+.err{color:#fca5a5; font-size:14px; min-height:20px; margin-top:8px}
+
+table{width:100%; border-collapse:collapse}
+th,td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line)}
+th{color:var(--muted); font-size:13px; font-weight:600}
+td.num,th.num{text-align:right}
+
+a.chip{text-decoration:none; display:inline-block}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; min-height:22px; margin-top:6px}
+.bar{height:10px; background:var(--panel2); border-radius:99px; overflow:hidden; margin:14px 0}
+.bar-in{height:100%; width:0; background:linear-gradient(90deg,#dc2626,#16a34a); transition:width .4s}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px}
+.stat{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px; text-align:center}
+.stat-n{font-weight:700; font-size:17px}
+.hits{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+.hit{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 12px;
+  background:var(--bg); border:1px solid rgba(34,197,94,.35); border-radius:10px; animation:pop .3s}
+@keyframes pop{from{opacity:0; transform:translateY(-6px)}}
+@media (max-width:640px){.top{gap:8px 12px} .auth{margin-left:auto} nav{order:3; flex-basis:100%}}
+/* ── Décor de Noël ── */
+
+.bg{position:fixed; inset:0; z-index:0; pointer-events:none; background:#050403 url(/bg.gif) no-repeat 70% 88%/cover;
+  image-rendering:pixelated}
+.bg::after{content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(9,9,11,.82) 0%,rgba(9,9,11,.55) 45%,rgba(9,9,11,.35) 100%)}
+.snow{position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0}
+.flake{position:absolute; top:-12px; color:#fff; opacity:.85; user-select:none; animation:fall linear infinite, sway ease-in-out infinite alternate; will-change:transform}
+@keyframes fall{to{transform:translateY(108vh)}}
+@keyframes sway{from{margin-left:-14px}to{margin-left:14px}}
+.top{position:sticky}
+.top::after{content:""; position:absolute; left:0; right:0; bottom:-9px; height:9px; pointer-events:none;
+  background:
+    radial-gradient(circle at 10px 3px,#ef4444 0 3px,transparent 4px) 0 0/40px 9px repeat-x,
+    radial-gradient(circle at 20px 5px,#22c55e 0 3px,transparent 4px) 0 0/40px 9px repeat-x,
+    radial-gradient(circle at 30px 3px,#facc15 0 3px,transparent 4px) 0 0/40px 9px repeat-x;
+  animation:twinkle 1.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+main,.foot{position:relative; z-index:1}
+.snow-toggle{background:none; border:0; color:var(--muted); font:inherit; font-size:12px; text-decoration:underline; cursor:pointer; margin-left:6px}
+@media (prefers-reduced-motion:reduce){.flake,.top::after{animation:none}.flake{display:none}}
+.toast{
+  position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translate(-50%,20px);
+  background:var(--panel2); border:1px solid var(--line); padding:10px 16px; border-radius:10px;
+  opacity:0; pointer-events:none; transition:.2s; max-width:90vw; z-index:10;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+.spin{display:inline-block; width:14px; height:14px; border:2px solid #fff4; border-top-color:#fff; border-radius:50%; animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}.toast{transition:none}}
+@media (min-aspect-ratio:1/1){
+  /* grand écran : la scène garde ses proportions, au centre, avec un fondu sur les côtés */
+  .bg{inset:0 auto 0 50%; width:calc(100vh*.5625); transform:translateX(-50%); background-size:cover; background-position:center bottom;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+  .bg::after{background:linear-gradient(180deg,rgba(9,9,11,.78) 0%,rgba(9,9,11,.45) 50%,rgba(9,9,11,.25) 100%)}
+}
