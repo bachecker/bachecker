@@ -105,7 +105,7 @@ a.chip{text-decoration:none; display:inline-block}
 @media (max-width:640px){.top{gap:8px 12px} .auth{margin-left:auto} nav{order:3; flex-basis:100%}}
 /* ── Décor de Noël ── */
 
-.bg{position:fixed; inset:0; z-index:0; pointer-events:none; background:#050403 url(/bg.gif) no-repeat 70% 88%/cover;
+.bg{position:fixed; inset:0; z-index:0; pointer-events:none; background:#050403 url(/IMG_5824.webp) no-repeat 70% 88%/cover;
   image-rendering:pixelated}
 .bg::after{content:""; position:absolute; inset:0;
   background:linear-gradient(180deg,rgba(9,9,11,.82) 0%,rgba(9,9,11,.55) 45%,rgba(9,9,11,.35) 100%)}
