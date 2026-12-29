@@ -1,5 +1,5 @@
 "use strict";
-// BA Checker (version Netlify) : tout tourne dans ton navigateur.
+// BA Sniper (version Netlify) : tout tourne dans ton navigateur.
 // Le serveur ne fait qu'une chose : /api/check vérifie UN pseudo sur UNE plateforme.
 // Aucune donnée n'est envoyée ailleurs : hits, réglages et code d'accès restent sur cet appareil.
 
@@ -55,14 +55,13 @@ const copy = (text, btn, back) => {
 // ───────── Plateformes (mêmes règles que la fonction serveur) ─────────
 
 const PLATFORMS = [
-  { id: "discord", label: "Discord", rx: /^[A-Za-z0-9_.]{2,32}$/, rps: 0.3 },
   { id: "minecraft", label: "Minecraft", rx: /^[A-Za-z0-9_]{3,16}$/, rps: 1 },
   { id: "roblox", label: "Roblox", rx: /^[A-Za-z0-9_]{3,20}$/, rps: 2 },
   { id: "twitch", label: "Twitch", rx: /^[A-Za-z0-9_]{4,25}$/, rps: 2 },
   { id: "reddit", label: "Reddit", rx: /^[A-Za-z0-9_-]{3,20}$/, rps: 0.5 },
   { id: "steam", label: "Steam", rx: /^[A-Za-z0-9_-]{3,32}$/, rps: 1 },
   { id: "youtube", label: "YouTube", rx: /^[A-Za-z0-9_.-]{3,30}$/, rps: 1 },
-  { id: "tiktok", label: "TikTok", rx: /^[A-Za-z0-9_.]{2,24}$/, rps: 0.3 },
+  { id: "telegram", label: "Telegram", rx: /^[A-Za-z][A-Za-z0-9_]{4,31}$/, rps: 1 },
   { id: "chesscom", label: "Chess.com", rx: /^[A-Za-z0-9_-]{3,25}$/, rps: 2 },
   { id: "lichess", label: "Lichess", rx: /^[A-Za-z0-9_-]{2,20}$/, rps: 1 },
 ];
@@ -158,8 +157,8 @@ function sendHook(name, platform) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      username: "BA Checker",
-      embeds: [{ title: "Pseudo disponible : " + name, description: "Libre sur : " + PMAP[platform].label, color: 0x22c55e }],
+      username: "BA Sniper",
+      embeds: [{ title: "Pseudo disponible : " + name, description: "Libre sur : " + (PMAP[platform] ? PMAP[platform].label : "test du webhook"), color: 0x22c55e }],
     }),
   }).then((r) => r.ok).catch(() => false);
 }
@@ -258,7 +257,7 @@ async function startRun(cfg) {
     r.ended = Date.now();
     if (r.status !== "blocked") r.status = r.stop ? "stopped" : "done";
     try { lock && lock.release(); } catch (_) {}
-    document.title = "BA Checker";
+    document.title = "BA Sniper";
   });
 }
 
@@ -275,7 +274,7 @@ function pageHome() {
   view.replaceChildren(
     h("section", { class: "hero" },
       h("h1", {}, "Trouve le pseudo qui fera ta légende."),
-      h("p", { class: "lead" }, "Lance une session : BA Checker teste des centaines de pseudos pour toi, en direct, et t'envoie les libres sur Discord."),
+      h("p", { class: "lead" }, "Lance une session : BA Sniper teste des centaines de pseudos pour toi, en direct, et t'envoie les libres sur Discord."),
       h("div", { class: "actions" }, h("a", { class: "btn primary", href: "#/checkers" }, "Lancer une session"))),
     h("div", { class: "grid" },
       h("div", { class: "card" }, h("h3", {}, PLATFORMS.length + " plateformes"), h("p", {}, PLATFORMS.map((p) => p.label).join(", ") + ".")),
@@ -388,7 +387,7 @@ function pageCheckers() {
       set("st-checked", r.checked + " / " + r.names.length); set("st-hits", r.hits.length); set("st-taken", r.taken);
       info.textContent = PMAP[r.platform].label + " · " + fmtTime(r.elapsed) + (r.rate ? " · " + r.rate + "/s" : "") +
         (r.rate && r.status === "running" && r.names.length > r.checked ? " · reste ~" + fmtTime(Math.ceil((r.names.length - r.checked) / r.rate)) : "");
-      document.title = (r.hits.length ? "(" + r.hits.length + ") " : "") + "BA Checker";
+      document.title = (r.hits.length ? "(" + r.hits.length + ") " : "") + "BA Sniper";
       const active = r.status === "running" || r.status === "paused";
       cur.textContent = r.status === "running" && r.current ? "→ " + r.current : "";
       msg.textContent = r.message || "";
@@ -458,36 +457,9 @@ function pageSettings() {
           const url = hook.value.trim();
           if (!HOOK_RE.test(url)) { err.textContent = "Enregistre d'abord une URL de webhook valide."; return; }
           LS.set("webhook", url);
-          toast((await sendHook("test", "discord")) ? "Message de test envoyé" : "Échec de l'envoi : vérifie l'URL");
+          toast((await sendHook("test", "test")) ? "Message de test envoyé" : "Échec de l'envoi : vérifie l'URL");
         } }, "Tester le webhook")),
       err));
-}
-
-// ───────── Neige de Noël ─────────
-
-function snowOn() { return LS.get("snow", "on") !== "off"; }
-function drawSnow() {
-  const box = $("#snow");
-  box.replaceChildren();
-  if (!snowOn()) return;
-  const n = window.innerWidth < 600 ? 28 : 48;
-  for (let i = 0; i < n; i++) {
-    const f = h("span", { class: "flake" }, i % 5 === 0 ? "❄" : "•");
-    f.style.left = Math.random() * 100 + "%";
-    f.style.fontSize = 8 + Math.random() * 14 + "px";
-    f.style.opacity = 0.4 + Math.random() * 0.5;
-    f.style.animationDuration = 9 + Math.random() * 12 + "s, " + (2 + Math.random() * 3) + "s";
-    f.style.animationDelay = -Math.random() * 20 + "s, " + -Math.random() * 3 + "s";
-    box.append(f);
-  }
-}
-function snowButton() {
-  const b = h("button", { class: "snow-toggle", type: "button" }, snowOn() ? "Désactiver la neige" : "Activer la neige");
-  b.addEventListener("click", () => {
-    LS.set("snow", snowOn() ? "off" : "on");
-    drawSnow(); b.textContent = snowOn() ? "Désactiver la neige" : "Activer la neige";
-  });
-  document.querySelector(".foot").append(b);
 }
 
 // ───────── Routeur ─────────
@@ -497,13 +469,11 @@ const routes = { "": pageHome, "/": pageHome, "/checkers": pageCheckers, "/hits"
 function route() {
   clearInterval(tick);
   const path = (location.hash.slice(1) || "/").split("?")[0];
-  if (!(run && run.ended === null)) document.title = "BA Checker";
+  if (!(run && run.ended === null)) document.title = "BA Sniper";
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + path));
   (routes[path] || pageHome)();
   window.scrollTo(0, 0);
 }
 
-drawSnow();
-snowButton();
 window.addEventListener("hashchange", route);
 route();
